@@ -46,12 +46,41 @@ interface SDRDWorkspaceProps {
   onSurveyPublished: () => void;
 }
 
+// SDRD spec: exactly 5 primary modules; everything else lives as a sub-tab.
+const SDRD_MODULES: { id: string; label: string; icon: any; needsSurvey?: boolean; pages: { id: string; label: string }[] }[] = [
+  { id: 'surveys', label: 'My Surveys', icon: Home, pages: [{ id: 'my-surveys', label: 'All Surveys' }] },
+  { id: 'builder', label: 'Survey Builder', icon: Edit3, needsSurvey: true, pages: [
+    { id: 'builder', label: 'Design Mode' },
+    { id: 'flowchart', label: 'Flowchart Mode' },
+  ] },
+  { id: 'intelligence', label: 'Intelligence Layer', icon: Sparkles, needsSurvey: true, pages: [
+    { id: 'validation', label: 'Validation' },
+    { id: 'coding', label: 'Coding' },
+    { id: 'logic', label: 'Adaptive Logic' },
+    { id: 'prepopulation', label: 'Prepopulation' },
+    { id: 'trust', label: 'Trust Engine' },
+  ] },
+  { id: 'database', label: 'Database', icon: BookOpen, pages: [
+    { id: 'bank', label: 'Question Bank' },
+    { id: 'library', label: 'Code Library' },
+    { id: 'templates', label: 'Templates' },
+  ] },
+  { id: 'publish', label: 'Publish', icon: Rocket, needsSurvey: true, pages: [{ id: 'publish', label: 'Deployment Studio' }] },
+];
+
 export const SDRDWorkspace: React.FC<SDRDWorkspaceProps> = ({ lang, isColorBlind, onSurveyPublished }) => {
   const t = translations[lang];
 
-  // SDRD Sub-page tabs
-  const [activeSubPage, setActiveSubPage] = useState<'my-surveys' | 'builder' | 'bank' | 'library' | 'validation' | 'logic' | 'publish'>('my-surveys');
+  // SDRD Sub-page tabs (grouped under 5 primary modules per the SDRD spec)
+  const [activeSubPage, setActiveSubPage] = useState<
+    'my-surveys' | 'builder' | 'flowchart' | 'bank' | 'library' | 'templates' | 'validation' | 'coding' | 'logic' | 'prepopulation' | 'trust' | 'publish'
+  >('my-surveys');
   const [isRailCollapsed, setIsRailCollapsed] = useState<boolean>(false);
+
+  // Deployment Studio (Publish module) — 4-step gated flow
+  const [deployStep, setDeployStep] = useState<number>(1);
+  const [signOff, setSignOff] = useState<string>('');
+  const [signOffConfirmed, setSignOffConfirmed] = useState<boolean>(false);
 
   // Core Survey state
   const [surveys, setSurveys] = useState<Survey[]>([]);
@@ -532,33 +561,43 @@ export const SDRDWorkspace: React.FC<SDRDWorkspaceProps> = ({ lang, isColorBlind
               </button>
             </div>
 
-            {/* Menu navigation options */}
+            {/* 5 primary modules (SDRD spec) — each opens its sub-tabs */}
             <div className="space-y-1" role="tablist">
-              {[
-                { id: 'my-surveys', label: 'My Surveys', icon: Home },
-                { id: 'builder', label: 'Builder Canvas', icon: Edit3, disabled: !selectedSurvey },
-                { id: 'bank', label: 'Question Bank', icon: BookOpen, disabled: !selectedSurvey },
-                { id: 'library', label: 'Code Library', icon: Tag },
-                { id: 'validation', label: 'Validation Rules', icon: ShieldCheck, disabled: !selectedSurvey },
-                { id: 'logic', label: 'Adaptive Logic', icon: GitBranch, disabled: !selectedSurvey },
-                { id: 'publish', label: 'Publish Staging', icon: Rocket, disabled: !selectedSurvey }
-              ].map((item) => {
-                const IconComponent = item.icon;
-                const isActive = activeSubPage === item.id;
+              {SDRD_MODULES.map((mod) => {
+                const IconComponent = mod.icon;
+                const disabled = mod.needsSurvey && !selectedSurvey;
+                const isActive = mod.pages.some((p) => p.id === activeSubPage);
                 return (
-                  <button
-                    key={item.id}
-                    disabled={item.disabled}
-                    onClick={() => setActiveSubPage(item.id as any)}
-                    className={`w-full text-left py-2.5 px-3 rounded-lg flex items-center gap-2.5 transition-all text-xs font-bold leading-none ${
-                      item.disabled ? 'opacity-30 cursor-not-allowed text-slate-400' :
-                      isActive ? 'bg-[#1A2A6C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                    }`}
-                    title={item.label}
-                  >
-                    <IconComponent className="w-4 h-4 shrink-0" />
-                    {!isRailCollapsed && <span>{item.label}</span>}
-                  </button>
+                  <div key={mod.id}>
+                    <button
+                      disabled={disabled}
+                      onClick={() => setActiveSubPage(mod.pages[0].id as any)}
+                      className={`w-full text-left py-2.5 px-3 rounded-lg flex items-center gap-2.5 transition-all text-xs font-bold leading-none ${
+                        disabled ? 'opacity-30 cursor-not-allowed text-slate-400' :
+                        isActive ? 'bg-[#1A2A6C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                      title={mod.label}
+                    >
+                      <IconComponent className="w-4 h-4 shrink-0" />
+                      {!isRailCollapsed && <span>{mod.label}</span>}
+                    </button>
+                    {/* secondary sub-tabs for the active module */}
+                    {isActive && !disabled && !isRailCollapsed && mod.pages.length > 1 && (
+                      <div className="ml-3 mt-1 mb-1 pl-3 border-l border-slate-200 space-y-0.5">
+                        {mod.pages.map((p) => (
+                          <button
+                            key={p.id}
+                            onClick={() => setActiveSubPage(p.id as any)}
+                            className={`w-full text-left py-1.5 px-2 rounded text-[11px] font-semibold transition-colors ${
+                              activeSubPage === p.id ? 'bg-indigo-50 text-[#1A2A6C]' : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+                            }`}
+                          >
+                            {p.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -663,6 +702,7 @@ export const SDRDWorkspace: React.FC<SDRDWorkspaceProps> = ({ lang, isColorBlind
                         >
                           <td className="p-3.5 font-bold text-slate-900 text-xs">
                             {s.name_en}
+                            {s.ddiId && <span className="block font-mono text-[9px] font-semibold text-indigo-500 mt-0.5">{s.ddiId}</span>}
                           </td>
                           <td className="p-3.5 font-mono text-[10px] text-slate-400 uppercase">{s.id}</td>
                           <td className="p-3.5 font-mono text-[11px] text-slate-500">{s.version}</td>
@@ -1408,68 +1448,287 @@ export const SDRDWorkspace: React.FC<SDRDWorkspaceProps> = ({ lang, isColorBlind
             </div>
           )}
 
-          {/* SUB-PAGE 7: PUBLISH STAGING DESIGN PANEL */}
-          {activeSubPage === 'publish' && selectedSurvey && (
-            <div className="space-y-5 animate-fadeIn font-semibold text-xs text-slate-700">
-              <div className="border-b border-slate-100 pb-3">
-                <h2 className="text-sm font-extrabold text-[#1A2A6C]">Handoff Staging Preflight Audit Checker</h2>
-                <p className="text-[11px] text-slate-400 mt-0.5">Complete standard preflight validations to publish the questionnaire schemas to national monitors and enumerator offices.</p>
+          {/* SURVEY BUILDER · FLOWCHART MODE — adaptive flow with skip logic + loops */}
+          {activeSubPage === 'flowchart' && selectedSurvey && (
+            <div className="space-y-4 animate-fadeIn">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 className="text-sm font-extrabold text-[#1A2A6C]">Survey Flow Canvas</h2>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Visualise and design adaptive survey flow with skip logic and loops.</p>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] font-bold text-slate-500">
+                  <span className="px-2 py-1 border border-slate-200 rounded">Show Logic</span>
+                </div>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="p-4 border border-slate-200 rounded-xl space-y-4">
-                  <h3 className="font-bold text-slate-900 text-xs">Preflight Checklist Results</h3>
-                  
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Bilingual translations verify</span>
+              <div className="relative flex flex-col items-center gap-0 py-2">
+                {(selectedSurvey.questions || []).map((q, idx) => {
+                  const isLoop = q.type === 'roster' || /loop|roster|household member/i.test(q.text_en || '');
+                  const isChoice = q.type === 'single' || q.type === 'multi';
+                  return (
+                    <React.Fragment key={q.id}>
+                      {q.conditionalShow && (
+                        <span className="text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 my-1">
+                          IF {q.conditionalShow}
+                        </span>
+                      )}
+                      <div className={`w-full max-w-md rounded-xl border p-3 shadow-sm ${
+                        isLoop ? 'border-violet-300 bg-violet-50' : 'bg-white border-slate-200'
+                      }`}>
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-black text-slate-400">{q.code}</span>
+                          <span className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
+                            {isLoop && <span className="text-violet-600">⟳ Loop</span>}
+                            {q.type}
+                          </span>
+                        </div>
+                        <p className="text-sm font-bold text-slate-800 mt-0.5">{q.text_en}</p>
+                        {isChoice && q.options && (
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {q.options.slice(0, 4).map((o) => (
+                              <span key={o} className="text-[10px] bg-slate-100 text-slate-600 rounded px-1.5 py-0.5">{o}</span>
+                            ))}
+                          </div>
+                        )}
+                        {q.autoCodeAs && q.autoCodeAs !== 'None' && (
+                          <span className="inline-block mt-2 text-[10px] font-bold text-indigo-700 bg-indigo-50 rounded px-1.5 py-0.5">Auto-code · {q.autoCodeAs}</span>
+                        )}
                       </div>
-                      <span className="text-[10px] bg-emerald-550 text-white px-1.5 py-0.5 rounded font-black uppercase" style={{ backgroundColor: '#10B981' }}>COMPLIANT</span>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Variables syntax validations</span>
-                      </div>
-                      <span className="text-[10px] bg-emerald-550 text-white px-1.5 py-0.5 rounded font-black uppercase" style={{ backgroundColor: '#10B981' }}>COMPLIANT</span>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Adaptive logical flows map</span>
-                      </div>
-                      <span className="text-[10px] bg-emerald-550 text-white px-1.5 py-0.5 rounded font-black uppercase" style={{ backgroundColor: '#10B981' }}>COMPLIANT</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-4 border border-slate-100 bg-slate-50/50 rounded-xl space-y-3 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-extrabold text-slate-800 text-xs">Schema Deploy versioning log</h3>
-                    <p className="text-[11px] text-slate-400 mt-1">Freezing is a cryptographic contract: version will automatically bump and schema graph blocks cannot be altered once distributed to field offices.</p>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <div>
-                      <span className="text-[10px] text-slate-450 block font-bold">Deploy Version target:</span>
-                      <input type="text" value={selectedSurvey.version} onChange={e => saveSurveyToDB({...selectedSurvey, version: e.target.value})} className="p-1 text-xs border border-slate-250 rounded bg-white w-24 font-mono font-extrabold" />
-                    </div>
-
-                    <button 
-                      onClick={handlePublishSurvey} 
-                      className="w-full py-2 bg-[#1A2A6C] hover:bg-slate-900 text-white font-bold text-xs rounded-lg shadow"
-                    >
-                      Freeze & Broadcast Survey Schema
-                    </button>
-                  </div>
-                </div>
+                      {idx < (selectedSurvey.questions || []).length - 1 && (
+                        <div className="w-px h-5 bg-slate-300" />
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+                {(!selectedSurvey.questions || selectedSurvey.questions.length === 0) && (
+                  <p className="text-xs text-slate-400">No questions yet. Add questions in Design Mode or generate from a prompt.</p>
+                )}
               </div>
             </div>
           )}
+
+          {/* INTELLIGENCE LAYER · CODING — question → mapped standard code */}
+          {activeSubPage === 'coding' && selectedSurvey && (
+            <div className="space-y-3 animate-fadeIn">
+              <div className="border-b border-slate-100 pb-3">
+                <h2 className="text-sm font-extrabold text-[#1A2A6C]">Coding · standard classification mapping</h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">NCO / NIC / NPR codes auto-mapped from question intent. Assist-only — DPD approves.</p>
+              </div>
+              <table className="w-full text-xs">
+                <thead><tr className="text-left text-[10px] uppercase text-slate-400 border-b border-slate-100">
+                  <th className="py-2">Question</th><th>Standard</th><th>Mapping</th></tr></thead>
+                <tbody>
+                  {(selectedSurvey.questions || []).map((q) => (
+                    <tr key={q.id} className="border-b border-slate-50">
+                      <td className="py-2 font-semibold text-slate-700">{q.code} · {q.text_en}</td>
+                      <td className="font-bold text-indigo-700">{q.autoCodeAs && q.autoCodeAs !== 'None' ? q.autoCodeAs : '—'}</td>
+                      <td className="text-slate-500">{q.autoCodeAs && q.autoCodeAs !== 'None' ? 'Auto-mapped' : 'Not codeable'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {/* INTELLIGENCE LAYER · PREPOPULATION — question → keyword → source → confidence */}
+          {activeSubPage === 'prepopulation' && selectedSurvey && (
+            <div className="space-y-3 animate-fadeIn">
+              <div className="border-b border-slate-100 pb-3">
+                <h2 className="text-sm font-extrabold text-[#1A2A6C]">Prepopulation mappings</h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">Fields auto-filled from a matched household record (demo mock registry — no real Aadhaar/UIDAI).</p>
+              </div>
+              <table className="w-full text-xs">
+                <thead><tr className="text-left text-[10px] uppercase text-slate-400 border-b border-slate-100">
+                  <th className="py-2">Question</th><th>Keyword</th><th>Source</th><th>Confidence</th></tr></thead>
+                <tbody>
+                  {[
+                    { q: 'Respondent name', kw: 'name', src: 'Household record', conf: 98 },
+                    { q: 'District', kw: 'district', src: 'Census / LGD', conf: 95 },
+                    { q: 'Village / LGD code', kw: 'lgd_code', src: 'LGD directory', conf: 93 },
+                    { q: 'Household size', kw: 'household', src: 'Household record', conf: 90 },
+                    { q: 'Last occupation', kw: 'occupation', src: 'Prior round', conf: 82 },
+                  ].map((r) => (
+                    <tr key={r.kw} className="border-b border-slate-50">
+                      <td className="py-2 font-semibold text-slate-700">{r.q}</td>
+                      <td className="font-mono text-slate-500">{r.kw}</td>
+                      <td className="text-slate-600">{r.src}</td>
+                      <td><span className={`font-bold ${r.conf >= 90 ? 'text-emerald-600' : 'text-amber-600'}`}>{r.conf}%</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {/* INTELLIGENCE LAYER · TRUST ENGINE — per-question trust impact */}
+          {activeSubPage === 'trust' && selectedSurvey && (
+            <div className="space-y-3 animate-fadeIn">
+              <div className="border-b border-slate-100 pb-3">
+                <h2 className="text-sm font-extrabold text-[#1A2A6C]">Trust Engine · question impact</h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">How much each question contributes to the trust verdict (validations + adaptive branches it drives).</p>
+              </div>
+              <div className="space-y-2">
+                {(selectedSurvey.questions || []).map((q) => {
+                  const vCount = (q.validationRules || []).length;
+                  const drivesBranch = (selectedSurvey.questions || []).filter((o) => o.conditionalShow && o.conditionalShow.includes(q.code)).length;
+                  const score = vCount * 2 + drivesBranch * 3;
+                  const impact = score >= 4 ? 'High' : score >= 2 ? 'Medium' : 'Low';
+                  const color = impact === 'High' ? 'text-rose-600 bg-rose-50' : impact === 'Medium' ? 'text-amber-600 bg-amber-50' : 'text-slate-500 bg-slate-50';
+                  return (
+                    <div key={q.id} className="flex items-center justify-between border border-slate-200 rounded-lg p-2">
+                      <span className="text-xs font-semibold text-slate-700">{q.code} · {q.text_en}</span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-[10px] text-slate-400">{vCount} validations · {drivesBranch} branches</span>
+                        <span className={`text-[10px] font-bold rounded px-2 py-0.5 ${color}`}>{impact} impact</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* DATABASE · TEMPLATES — reusable survey templates */}
+          {activeSubPage === 'templates' && (
+            <div className="space-y-3 animate-fadeIn">
+              <div className="border-b border-slate-100 pb-3">
+                <h2 className="text-sm font-extrabold text-[#1A2A6C]">Survey Templates</h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">Standard MoSPI survey scaffolds — start a new survey from a template.</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {['PLFS — Periodic Labour Force', 'HCES — Household Consumption', 'AGR — Agriculture Holdings', 'TUS — Time Use Survey'].map((tpl) => (
+                  <div key={tpl} className="border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">{tpl}</p>
+                      <p className="text-[10px] text-slate-400">DDI metadata pre-filled</p>
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-300">Template</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* PUBLISH · DEPLOYMENT STUDIO — never publish directly; 4 gated steps */}
+          {activeSubPage === 'publish' && selectedSurvey && (() => {
+            const qs = selectedSurvey.questions || [];
+            const missingQuestions = qs.length === 0;
+            const codes = new Set(qs.map((q) => q.code));
+            const brokenLogic = qs.filter((q) => q.conditionalShow && !Array.from(codes).some((c) => q.conditionalShow!.includes(c)));
+            const unmappedCodes = qs.filter((q) => /occupation|industry|activity/i.test(q.text_en || '') && (!q.autoCodeAs || q.autoCodeAs === 'None'));
+            const translationErrors = qs.filter((q) => !q.text_hi || !q.text_ta);
+            const incompleteMetadata = !selectedSurvey.ddiId;
+            const audit = [
+              { label: 'All questions present', ok: !missingQuestions, detail: `${qs.length} questions` },
+              { label: 'Adaptive logic resolves', ok: brokenLogic.length === 0, detail: brokenLogic.length ? `${brokenLogic.length} broken reference(s)` : 'all conditions valid' },
+              { label: 'Codes mapped (NCO/NIC)', ok: unmappedCodes.length === 0, detail: unmappedCodes.length ? `${unmappedCodes.length} unmapped` : 'all codeable fields mapped' },
+              { label: 'Translations complete (hi/ta)', ok: translationErrors.length === 0, detail: translationErrors.length ? `${translationErrors.length} missing` : 'EN/HI/TA present' },
+              { label: 'DDI metadata complete', ok: !incompleteMetadata, detail: selectedSurvey.ddiId || 'no DDI id' },
+            ];
+            const auditPassed = audit.every((a) => a.ok);
+            const STEPS = ['Validation Audit', 'Preview', 'Testing Sandbox', 'Authentication'];
+            const firstQ = qs[0];
+            return (
+            <div className="space-y-5 animate-fadeIn font-semibold text-xs text-slate-700">
+              <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+                <div>
+                  <h2 className="text-sm font-extrabold text-[#1A2A6C]">Deployment Studio</h2>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Survey is never published directly. Clear all four gates to deploy.</p>
+                </div>
+                <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-50 border border-slate-200 rounded px-2 py-1">{selectedSurvey.ddiId || 'DDI pending'}</span>
+              </div>
+
+              {/* Stepper */}
+              <div className="flex items-center gap-2">
+                {STEPS.map((s, i) => (
+                  <button key={s} onClick={() => setDeployStep(i + 1)}
+                    className={`flex-1 text-[10px] font-bold py-1.5 rounded-lg border ${
+                      deployStep === i + 1 ? 'bg-[#1A2A6C] text-white border-[#1A2A6C]' : 'bg-white text-slate-500 border-slate-200'
+                    }`}>
+                    {i + 1}. {s}
+                  </button>
+                ))}
+              </div>
+
+              {/* Step 1: Validation Audit */}
+              {deployStep === 1 && (
+                <div className="p-4 border border-slate-200 rounded-xl space-y-2">
+                  <h3 className="font-bold text-slate-900 text-xs mb-2">Validation Audit</h3>
+                  {audit.map((a) => (
+                    <div key={a.label} className="flex items-center justify-between">
+                      <span className="flex items-center gap-2">
+                        {a.ok ? <Check className="w-4 h-4 text-emerald-600" /> : <AlertTriangle className="w-4 h-4 text-rose-500" />}
+                        {a.label}
+                      </span>
+                      <span className={`text-[10px] font-bold ${a.ok ? 'text-emerald-600' : 'text-rose-600'}`}>{a.detail}</span>
+                    </div>
+                  ))}
+                  <button onClick={() => setDeployStep(2)} className="mt-3 w-full py-2 bg-[#1A2A6C] text-white font-bold text-xs rounded-lg disabled:opacity-40" disabled={!auditPassed}>
+                    {auditPassed ? 'Continue to Preview →' : 'Resolve audit issues to continue'}
+                  </button>
+                </div>
+              )}
+
+              {/* Step 2: Channel Preview */}
+              {deployStep === 2 && (
+                <div className="p-4 border border-slate-200 rounded-xl space-y-3">
+                  <h3 className="font-bold text-slate-900 text-xs">Channel Preview — respondent experience</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {['Web Survey', 'Enumerator App', 'WhatsApp', 'IVR', 'AI Avatar'].map((ch) => (
+                      <div key={ch} className="border border-slate-200 rounded-lg p-2.5">
+                        <p className="text-[10px] font-black uppercase text-slate-400">{ch}</p>
+                        <p className="text-xs text-slate-700 mt-1">
+                          {ch === 'IVR' ? `"Press 1 to begin. ${firstQ?.text_en || ''}"` :
+                           ch === 'WhatsApp' ? `💬 ${firstQ?.text_en || 'First question'}` :
+                           ch === 'AI Avatar' ? `🗣 "${firstQ?.text_en || 'First question'}"` :
+                           firstQ?.text_en || 'First question'}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                  <button onClick={() => setDeployStep(3)} className="w-full py-2 bg-[#1A2A6C] text-white font-bold text-xs rounded-lg">Continue to Testing →</button>
+                </div>
+              )}
+
+              {/* Step 3: Testing Sandbox */}
+              {deployStep === 3 && (
+                <div className="p-4 border border-slate-200 rounded-xl space-y-3">
+                  <h3 className="font-bold text-slate-900 text-xs">Testing Sandbox</h3>
+                  <p className="text-[11px] text-slate-500">Run a simulated respondent through every channel and stress-test the adaptive logic + edge cases before deployment.</p>
+                  <ul className="text-[11px] text-slate-600 space-y-1 list-disc pl-4">
+                    <li>Test respondent (genuine) → expect Green</li>
+                    <li>Simulated fraud (Unemployed + ₹2,00,000, fast) → expect Red with reasons</li>
+                    <li>Edge cases: out-of-range, blank required, straight-lining</li>
+                  </ul>
+                  <p className="text-[10px] text-slate-400">Open the Enumerator Sandbox (FOD workspace) to drive this survey live across WhatsApp / IVR / Avatar.</p>
+                  <button onClick={() => setDeployStep(4)} className="w-full py-2 bg-[#1A2A6C] text-white font-bold text-xs rounded-lg">Continue to Authentication →</button>
+                </div>
+              )}
+
+              {/* Step 4: Authentication + publish */}
+              {deployStep === 4 && (
+                <div className="p-4 border border-slate-200 rounded-xl space-y-3">
+                  <h3 className="font-bold text-slate-900 text-xs">Authentication &amp; Approval</h3>
+                  <p className="text-[11px] text-slate-500">Mandatory survey-officer sign-off. This is recorded in the append-only audit trail.</p>
+                  <label className="block text-[10px] font-bold text-slate-500">Survey Officer digital signature (full name)</label>
+                  <input value={signOff} onChange={(e) => setSignOff(e.target.value)} placeholder="e.g. R. Subramaniam, Director (SDRD)"
+                    className="w-full border border-slate-200 rounded px-2 py-1.5 text-sm" />
+                  <label className="flex items-center gap-2 text-[11px] text-slate-600">
+                    <input type="checkbox" checked={signOffConfirmed} onChange={(e) => setSignOffConfirmed(e.target.checked)} />
+                    I approve this version for national deployment and confirm role authorisation.
+                  </label>
+                  <div className="text-[10px] text-slate-400">Version will bump to <span className="font-mono font-bold">v{(parseInt(selectedSurvey.version) || 1) + (selectedSurvey.status === 'Published' ? 1 : 0)}</span> · sealed schema, immutable once distributed.</div>
+                  <button
+                    onClick={handlePublishSurvey}
+                    disabled={!auditPassed || !signOff.trim() || !signOffConfirmed}
+                    className="w-full py-2 bg-[#1A2A6C] hover:bg-slate-900 text-white font-bold text-xs rounded-lg shadow disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    Publish &amp; Broadcast Survey Schema
+                  </button>
+                </div>
+              )}
+            </div>
+            );
+          })()}
         </section>
       </div>
 

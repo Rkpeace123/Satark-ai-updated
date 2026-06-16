@@ -113,11 +113,15 @@ def _survey_row_to_dict(row) -> Dict[str, Any]:
         base.setdefault("id", row.survey_id)
         base["status"] = row.status
         base["version"] = row.version
+        base["ddi"] = (base.get("metadata") or {}).get("ddi")
+        base["ddiId"] = (base.get("ddi") or {}).get("id")
         return base
     data = dict(row.survey_data or {})
     data.setdefault("id", row.survey_id)
     data["status"] = row.status
     data["version"] = row.version
+    data["ddi"] = (data.get("metadata") or {}).get("ddi")
+    data["ddiId"] = (data.get("ddi") or {}).get("id")
     return data
 
 

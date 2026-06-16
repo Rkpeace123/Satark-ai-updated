@@ -153,6 +153,12 @@ def update_validation_rule(db: Session, rule_id: str, payload: Dict[str, Any]) -
     row = db.query(ValidationRuleRecord).filter(ValidationRuleRecord.id == rule_id).first()
     if not row:
         raise HTTPException(status_code=404, detail="Validation rule not found")
+    # Validate the EFFECTIVE rule (post-update) so an edit can't introduce a
+    # malformed rule that would silently skip at collection time.
+    effective_type = str(payload.get("rule_type") or row.rule_type)
+    effective_params = payload["params"] if "params" in payload else (row.params or {})
+    validate_rule_params(effective_type, effective_params or {})
+
     for key in ("field", "rule_type", "severity", "reason_template"):
         if key in payload and payload[key] is not None:
             setattr(row, key, payload[key])

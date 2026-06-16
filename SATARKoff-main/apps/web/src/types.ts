@@ -46,6 +46,7 @@ export interface Survey {
   name_ta: string;
   version: string;
   status: 'Draft' | 'Published';
+  ddiId?: string; // DDI-IND-MOSPI-NSSO-<CODE><YY-YY>
   questions: Question[];
 }
 

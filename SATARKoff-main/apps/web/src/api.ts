@@ -174,6 +174,7 @@ function mapDbSurveyToFe(s: any): Survey {
     name_ta: s.title?.ta || '',
     version: s.version ? String(s.version) : '1.0.0',
     status: s.status === 'published' ? 'Published' : 'Draft',
+    ddiId: s.ddiId || s.ddi?.id,
     questions: (s.nodes || []).filter((n: any) => n.type !== 'adaptive').map(mapDbQuestionToFe)
   };
 }

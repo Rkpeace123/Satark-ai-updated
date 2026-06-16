@@ -6,6 +6,7 @@ A test (tests/test_import_boundary.py) enforces this.
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 from uuid import uuid4
@@ -18,6 +19,75 @@ from models.survey import Survey, SurveyVersion
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+# ── DDI metadata (MoSPI / NSO standard identifier) ────────────────────────
+# Format: DDI-IND-NSO-<CODE>-<StartMonYYYY>-<EndMonYYYY>
+#   e.g.  DDI-IND-NSO-ASUSE-Jan2025-Dec2025
+_DOMAIN_CODE = {
+    "labour": "PLFS", "employment": "PLFS", "agriculture": "AGR", "agri": "AGR",
+    "household": "HCES", "consumption": "HCES", "expenditure": "HCES",
+    "time": "TUS", "health": "HLT", "education": "EDU",
+    "enterprise": "ASUSE", "unincorporated": "ASUSE", "business": "ASUSE",
+    "migration": "MIG", "housing": "HSG",
+}
+
+
+def _survey_code(domain: str | None, title: str | None) -> str:
+    text = f"{domain or ''} {title or ''}".lower()
+    for needle, code in _DOMAIN_CODE.items():
+        if needle in text:
+            return code
+    base = re.sub(r"[^A-Za-z]", "", (domain or title or "GEN")).upper()
+    return base[:5] or "GEN"
+
+
+def build_ddi_metadata(
+    domain: str | None,
+    title: str | None,
+    version: int,
+    year: int | None = None,
+    start_month: str = "Jan",
+    end_month: str = "Dec",
+    start_year: int | None = None,
+    end_year: int | None = None,
+) -> Dict[str, Any]:
+    year = year or _now().year
+    start_year = start_year or year
+    end_year = end_year or year
+    code = _survey_code(domain, title)
+    period_start = f"{start_month}{start_year}"
+    period_end = f"{end_month}{end_year}"
+    ident = f"DDI-IND-NSO-{code}-{period_start}-{period_end}"
+    return {
+        "id": ident,
+        "country": "IND",
+        "ministry": "MoSPI",
+        "organisation": "NSO",
+        "surveyCode": code,
+        "periodStart": period_start,
+        "periodEnd": period_end,
+        "period": f"{period_start}-{period_end}",
+        "version": version,
+        "standard": "DDI",
+        "generatedAt": _now().isoformat(),
+    }
+
+
+def _apply_ddi(graph: Any, domain: str | None, title: str | None, version: int) -> None:
+    """Stamp/refresh the DDI metadata block on a survey graph in place."""
+    if not isinstance(graph, dict):
+        return
+    meta = graph.setdefault("metadata", {})
+    existing = meta.get("ddi") or {}
+    ddi = build_ddi_metadata(domain, title, version)
+    if existing.get("id"):  # keep the original identifier; only bump the version
+        ddi["id"] = existing["id"]
+        ddi["period"] = existing.get("period", ddi["period"])
+        ddi["periodStart"] = existing.get("periodStart", ddi["periodStart"])
+        ddi["periodEnd"] = existing.get("periodEnd", ddi["periodEnd"])
+        ddi["surveyCode"] = existing.get("surveyCode", ddi["surveyCode"])
+    meta["ddi"] = ddi
 
 
 def _extract_title(payload: Dict[str, Any]) -> str:
@@ -39,6 +109,7 @@ def create_survey(db: Session, payload: Dict[str, Any], user_id: str) -> Survey:
         "nodes": payload.get("nodes") or [],
         "branches": payload.get("branches") or {},
     }
+    _apply_ddi(graph, payload.get("domain", "general"), title, 1)
     row = Survey(
         survey_id=survey_id,
         title=title,
@@ -113,6 +184,11 @@ def publish_survey(db: Session, survey_id: str, user_id: str, graph: Optional[Di
         raise HTTPException(status_code=409, detail="Cannot publish empty survey")
 
     new_version = (row.version or 1) + 1 if row.status == "published" else (row.version or 1)
+
+    # Refresh the DDI metadata block for this published version.
+    _apply_ddi(graph, row.domain, row.title, new_version)
+    row.question_graph = graph
+    row.survey_data = graph
 
     snapshot = SurveyVersion(
         survey_id=survey_id,
