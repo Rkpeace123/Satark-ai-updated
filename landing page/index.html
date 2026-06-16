@@ -1,0 +1,3828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SATARK — National Adaptive Survey Intelligence Portal. AI-powered survey validation and trust-scoring for India's national statistical system under MoSPI and NSO, Government of India.">
+  <meta name="keywords"
+    content="SATARK, MoSPI, NSO, Survey Intelligence, AI, National Statistics, Government of India, STATATHON">
+  <meta name="author" content="Ministry of Statistics and Programme Implementation, Government of India">
+  <title>SATARK — National Adaptive Survey Intelligence Portal | MoSPI, Government of India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ===========================
+       CSS CUSTOM PROPERTIES
+    =========================== */
+    :root {
+      --navy: #0B2E5E;
+      --navy-hover: #14387F;
+      --saffron: #FF9933;
+      --saffron-dark: #BA7517;
+      --india-green: #138808;
+      --bg-page: #F4F6FA;
+      --bg-white: #FFFFFF;
+      --border: #E2E6EE;
+      --border-light: #EFF1F5;
+      --text-primary: #1A1A1A;
+      --text-secondary: #5A6577;
+      --text-muted: #8896A6;
+      --emerald: #1D9E75;
+      --emerald-bg: #E1F5EE;
+      --emerald-border: #BBF7D0;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --rose-text: #B91C1C;
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --font-sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--bg-page);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--font-sans);
+      border: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ===========================
+       MICRO LABEL (Monospace uppercase tracking)
+    =========================== */
+    .micro-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+    }
+
+    .micro-label.muted {
+      color: var(--text-muted);
+    }
+
+    .micro-label.saffron {
+      color: var(--saffron-dark);
+    }
+
+    .micro-label.white {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ===========================
+       SECTION 1: TRICOLOR STRIP
+    =========================== */
+    .tricolor-strip {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(to right, #FF9933, #FFFFFF 50%, #138808);
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       SECTION 2: BILINGUAL UTILITY BAR
+    =========================== */
+    .utility-bar {
+      background: #111827;
+      color: #94A3B8;
+      font-size: 11px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-weight: 500;
+      border-bottom: 1px solid #1E293B;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .utility-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .utility-bar-left .hindi {
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    .utility-bar-left .sep {
+      color: #334155;
+    }
+
+    .utility-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .utility-bar-right a {
+      color: #94A3B8;
+      transition: color 0.15s;
+    }
+
+    .utility-bar-right a:hover {
+      color: #fff;
+    }
+
+    .utility-bar-right .sep {
+      color: #1E293B;
+    }
+
+    .text-resize {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .text-resize button {
+      background: transparent;
+      border: 1px solid #1E293B;
+      color: #94A3B8;
+      border-radius: 4px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+      font-family: inherit;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .text-resize button:nth-child(1) { font-size: 11px; }
+    .text-resize button:nth-child(2) { font-size: 13px; }
+    .text-resize button:nth-child(3) { font-size: 15px; }
+
+    .text-resize button:hover,
+    .text-resize button.active {
+      color: #fff;
+      border-color: #FF9933;
+      background: rgba(255, 153, 51, 0.12);
+    }
+
+    .text-resize button:focus-visible {
+      outline: 2px solid #FF9933;
+      outline-offset: 1px;
+    }
+
+    /* ===========================
+       SECTION 3: STICKY MASTHEAD
+    =========================== */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .masthead-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .gov-identity {
+      display: flex;
+      align-items: center;
+    }
+
+    .gov-emblem-img {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .masthead-vsep {
+      width: 1px;
+      height: 42px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .masthead-product {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .masthead-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+
+    .masthead-name .accent {
+      color: var(--saffron);
+    }
+
+    .masthead-subtitle {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.1;
+      margin-top: 4px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .masthead-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-left: auto;
+      margin-right: 8px;
+    }
+
+    .masthead-nav a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+
+    .masthead-nav a:hover {
+      color: var(--navy);
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-launch {
+      padding: 8px 16px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+      border-bottom: 2px solid #1E1B4B;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-launch:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-launch svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ===========================
+       CONTAINER
+    =========================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .container-wide {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===========================
+       SECTION UTILITIES
+    =========================== */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-white {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-alt {
+      background: var(--bg-page);
+    }
+
+    .section-dark {
+      background: #0F172A;
+      color: #E2E8F0;
+    }
+
+    .section-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 8px;
+    }
+
+    .section-title.white {
+      color: #fff;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .section-desc.center {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===========================
+       BUTTONS
+    =========================== */
+    .btn-primary {
+      padding: 12px 20px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s;
+      border-bottom: 2px solid #1E1B4B;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-outline {
+      padding: 12px 20px;
+      background: var(--bg-white);
+      color: var(--navy-hover);
+      font-size: 12px;
+      font-weight: 900;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      background: #F8FAFC;
+    }
+
+    /* ===========================
+       HERO SECTION
+    =========================== */
+    #hero {
+      padding: 48px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-left {
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(255, 153, 51, 0.4);
+      color: var(--saffron-dark);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge svg {
+      width: 12px;
+      height: 12px;
+      color: var(--saffron);
+    }
+
+    .hero-headline {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(226, 230, 238, 0.8);
+    }
+
+    .hero-stat-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .hero-stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    /* ===========================
+       HERO FLOW PANEL
+    =========================== */
+    .flow-panel {
+      background: var(--bg-white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-panel-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--saffron);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 10px;
+      border-radius: 0 0 0 8px;
+    }
+
+    .flow-panel-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flow-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22C55E;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.6;
+        transform: scale(0.85);
+      }
+    }
+
+    .flow-panel-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .flow-connector {
+      position: absolute;
+      left: 12px;
+      top: 20px;
+      bottom: 20px;
+      width: 0;
+      border-left: 2px dashed var(--border);
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: #F8FAFC;
+      transition: all 0.3s ease;
+      opacity: 0.35;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-step.active {
+      opacity: 1;
+      background: rgba(238, 242, 255, 0.3);
+      border-color: var(--indigo-border);
+    }
+
+    .flow-step.active-amber {
+      opacity: 1;
+      background: rgba(255, 251, 235, 0.3);
+      border-color: var(--amber-border);
+    }
+
+    .flow-step.active-green {
+      opacity: 1;
+      background: rgba(225, 245, 238, 0.3);
+      border-color: var(--emerald-border);
+    }
+
+    .flow-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: #E2E8F0;
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+
+    .flow-step.active .flow-step-num,
+    .flow-step.active-amber .flow-step-num {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .flow-step.active-green .flow-step-num {
+      background: #16A34A;
+      color: #fff;
+    }
+
+    .flow-step-content {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .flow-step-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .flow-step-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .flow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 6px;
+      margin-right: 4px;
+    }
+
+    .flow-chip.green {
+      background: var(--emerald-bg);
+      color: #15803D;
+      border: 1px solid var(--emerald-border);
+    }
+
+    .flow-chip.indigo {
+      background: var(--indigo-bg);
+      color: var(--navy-hover);
+      border: 1px solid var(--indigo-border);
+    }
+
+    .flow-chip.amber {
+      background: var(--amber-bg);
+      color: var(--saffron-dark);
+      border: 1px solid var(--amber-border);
+    }
+
+    .flow-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ===========================
+       WHY SATARK EXISTS
+    =========================== */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .comparison-card {
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      gap: 20px;
+    }
+
+    .comparison-card.legacy {
+      background: rgba(255, 241, 242, 0.3);
+      border: 1px solid var(--rose-border);
+    }
+
+    .comparison-card.satark {
+      background: rgba(225, 245, 238, 0.2);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .cc-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid;
+      padding-bottom: 12px;
+      margin-bottom: 4px;
+    }
+
+    .cc-header.legacy {
+      border-color: var(--rose-border);
+    }
+
+    .cc-header.satark {
+      border-color: var(--emerald-border);
+    }
+
+    .cc-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .cc-badge.legacy {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+    }
+
+    .cc-badge.satark {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .cc-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .cc-tag.satark {
+      color: #0D9488;
+      font-weight: 800;
+    }
+
+    .cc-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cc-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cc-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .cc-step-num.legacy {
+      background: #FECDD3;
+      color: var(--rose-text);
+    }
+
+    .cc-step-num.satark {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .cc-step-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .cc-step-text.highlight-bad {
+      font-weight: 700;
+      color: #DC2626;
+    }
+
+    .cc-step-text.highlight-good {
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .cc-outcome {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cc-outcome.legacy {
+      background: rgba(255, 241, 242, 0.6);
+      border: 1px solid var(--rose-border);
+      color: #9F1239;
+    }
+
+    .cc-outcome.satark {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #166534;
+    }
+
+    /* ===========================
+       MEET SATARK
+    =========================== */
+    .mascot-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .mascot-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .mascot-icon-box {
+      width: 280px;
+      height: 280px;
+      background: var(--navy-hover);
+      border-radius: 28px;
+      border: 1px solid rgba(5, 191, 248, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: visible;
+      margin: 0 auto;
+    }
+
+    /* MASCOT IMAGE */
+
+    .mascot-icon-box img {
+      width: 300px;
+      height: 300px;
+      object-fit: contain;
+
+      position: relative;
+      bottom: -0px;
+      left: 100%;
+      transform: translateX(-100%);
+
+      transition: all 0.3s ease;
+    }
+
+    .mascot-icon-box:hover img {
+      transform: translateX(-100%) translateY(-30px);
+    }
+
+    /* LABEL */
+
+    .mascot-icon-label {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #cecfd2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .mascot-greeting {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      font-style: italic;
+      color: #475569;
+      line-height: 1.6;
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .mascot-greeting-tag {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-style: normal;
+    }
+
+    .mascot-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mascot-feature {
+      padding: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .mascot-feature-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mascot-feature-label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--saffron);
+      flex-shrink: 0;
+    }
+
+    .mascot-feature-val {
+      font-size: 10px;
+      color: #64748B;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* ===========================
+       HOW SATARK WORKS (6-step grid)
+    =========================== */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .wf-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 160px;
+      transition: border-color 0.15s;
+    }
+
+    .wf-card:hover {
+      border-color: #CBD5E1;
+    }
+
+    .wf-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .wf-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--navy);
+      background: var(--indigo-bg);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--indigo-border);
+    }
+
+    .wf-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--saffron);
+    }
+
+    .wf-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 4px;
+    }
+
+    .wf-desc {
+      font-size: 11px;
+      color: #64748B;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .wf-callout {
+      max-width: 560px;
+      margin: 32px auto 0;
+      padding: 14px;
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ===========================
+       LIVE INTELLIGENCE ENGINE (Dark Console)
+    =========================== */
+    .intel-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 32px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .intel-desc-box {
+      padding: 12px;
+      background: var(--bg-white);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      font-size: 11px;
+      color: #64748B;
+      line-height: 1.6;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+
+    .intel-desc-box strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .console-panel {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: var(--radius-xl);
+      border: 2px solid #1E293B;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1E293B;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .console-header-title {
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748B;
+    }
+
+    .console-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.4);
+      margin-bottom: 8px;
+    }
+
+    .console-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .console-row-label {
+      color: #64748B;
+    }
+
+    .console-row-value {
+      font-weight: 700;
+    }
+
+    .console-row-value.green {
+      color: var(--emerald);
+    }
+
+    .console-row-value.amber {
+      color: var(--saffron);
+    }
+
+    .console-row-value.white {
+      color: #F1F5F9;
+    }
+
+    .console-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1E293B;
+      padding-top: 12px;
+      margin-top: 16px;
+      font-size: 10px;
+    }
+
+    .console-footer-badge {
+      background: #064E3B;
+      color: #34D399;
+      border: 1px solid #065F46;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===========================
+       CAPABILITIES GRID
+    =========================== */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .cap-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cap-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-hover);
+    }
+
+    .cap-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cap-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .cap-desc {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    /* ===========================
+       INTERACTIVE DEMO SANDBOX
+    =========================== */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 32px;
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .demo-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-preset-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      text-align: left;
+      border: 1px solid #E2E8F0;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s;
+      background: var(--bg-white);
+      color: #1E293B;
+      cursor: pointer;
+    }
+
+    .demo-preset-btn:hover {
+      background: #F8FAFC;
+    }
+
+    .demo-preset-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: var(--shadow-md);
+    }
+
+    .demo-screen {
+      background: var(--bg-white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .demo-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-version {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy-hover);
+    }
+
+    .demo-answer-box {
+      padding: 14px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #1E293B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .demo-answer-parsed {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .demo-diag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .demo-diag {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid;
+    }
+
+    .demo-diag.validation {
+      background: rgba(225, 245, 238, 0.5);
+      border-color: var(--emerald-border);
+    }
+
+    .demo-diag.nco {
+      background: rgba(238, 242, 255, 0.3);
+      border-color: var(--indigo-border);
+    }
+
+    .demo-diag.trust {
+      background: rgba(255, 251, 235, 0.2);
+      border-color: var(--amber-border);
+    }
+
+    .demo-diag-label {
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .demo-diag-label.amber {
+      color: var(--saffron-dark);
+    }
+
+    .demo-diag-value {
+      font-size: 12px;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    .demo-diag-value.green {
+      color: #15803D;
+    }
+
+    .demo-diag-value.navy {
+      color: var(--navy-hover);
+      font-family: var(--font-mono);
+    }
+
+    .demo-diag-value.dark {
+      color: #1E293B;
+      font-family: var(--font-mono);
+    }
+
+    .demo-diag-sub {
+      font-size: 9px;
+      font-weight: 400;
+      color: #64748B;
+      margin-top: 1px;
+    }
+
+    .demo-next-q {
+      padding: 14px;
+      background: #FAEEDA;
+      border: 1px solid rgba(186, 117, 23, 0.3);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+
+    .demo-next-q p {
+      font-size: 12px;
+      font-weight: 900;
+      color: #1E293B;
+      margin-top: 4px;
+    }
+
+    .demo-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+LEADERSHIP VISION SECTION
+========================= */
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .leadership-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all .25s ease;
+    }
+
+    .leadership-card:hover {
+      border-color: #cfd6e4;
+      transform: translateY(-2px);
+    }
+
+    .leader-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #f5f7fb;
+    }
+
+    .leader-content {
+      padding: 28px;
+    }
+
+    .leader-role {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--gov-saffron);
+      margin-bottom: 10px;
+    }
+
+    .leader-content h3 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--gov-navy);
+      line-height: 1.3;
+    }
+
+    .leader-content blockquote {
+      margin: 0;
+      padding: 0;
+      border: none;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.8;
+      font-style: normal;
+      position: relative;
+    }
+
+    .leader-content blockquote::before {
+      content: "“";
+      font-size: 38px;
+      color: rgba(11, 46, 94, .12);
+      position: absolute;
+      left: -10px;
+      top: -18px;
+      line-height: 1;
+    }
+
+    .leader-content blockquote::after {
+      content: "”";
+      font-size: 48px;
+      color: rgba(11, 46, 94, .12);
+      line-height: 0;
+    }
+
+    #leadership-vision {
+      position: relative;
+    }
+
+    #leadership-vision .section-header {
+      max-width: 850px;
+      margin: 0 auto 24px;
+    }
+
+    #leadership-vision .section-title {
+      margin-bottom: 12px;
+    }
+
+    #leadership-vision .section-desc {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* subtle government style top accent */
+
+    .leadership-card::before {
+      content: "";
+      display: block;
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(to right,
+          #FF9933 0%,
+          #FF9933 33.33%,
+          #ffffff 33.33%,
+          #ffffff 66.66%,
+          #138808 66.66%,
+          #138808 100%);
+    }
+
+    /* =========================
+RESPONSIVE
+========================= */
+
+
+
+    /* ===========================
+       FIELD CONTEXT BANNER
+    =========================== */
+    .field-banner {
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    .field-banner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 280px;
+    }
+
+    .field-banner-img {
+      overflow: hidden;
+    }
+
+    .field-banner-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .field-banner-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      min-height: 280px;
+      background: #0B2E5E;
+    }
+
+    .field-banner-imgs img {
+      width: 100%;
+      height: 100%;
+      min-height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ===========================
+       AFFILIATION LOGO STRIP
+    =========================== */
+    .affiliation-bar {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+    }
+
+    .affiliation-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .affiliation-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+
+    .affiliation-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .affiliation-logo img {
+      height: 56px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+    }
+
+    .affiliation-logo span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .field-banner-content {
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .field-stat-row {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .field-stat-val {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--saffron);
+      line-height: 1;
+    }
+
+    .field-stat-lbl {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    /* ===========================
+       MOSPI WORKFLOW
+    =========================== */
+    .mospi-pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .mospi-node {
+      text-align: center;
+      position: relative;
+    }
+
+    .mospi-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--bg-white);
+      border: 3px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mospi-abbr {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .mospi-action {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mospi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .mospi-task {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .mospi-satark-badge {
+      display: inline-block;
+      background: var(--saffron);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===========================
+       DIVISION CARDS
+    =========================== */
+    .division-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .div-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .div-card-header {
+      background: var(--navy);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .div-card-abbr {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .div-card-abbr .accent {
+      color: var(--saffron);
+    }
+
+    .div-card-body {
+      padding: 16px;
+    }
+
+    .div-card-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .div-resp {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border-light);
+      line-height: 1.45;
+    }
+
+    .div-resp:last-child {
+      border-bottom: none;
+    }
+
+    .div-resp-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--saffron);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       TRUST ARCHITECTURE
+    =========================== */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .trust-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border-top: 3px solid var(--navy);
+      text-align: left;
+    }
+
+    .trust-card-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .trust-card-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .trust-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .trust-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .trust-principle {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 24px 32px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .tp-label {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .tp-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tp-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ===========================
+       TECHNOLOGY & SOVEREIGNTY
+    =========================== */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .tech-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tech-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--navy);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .tech-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--indigo-bg);
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--indigo-border);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      align-self: flex-start;
+    }
+
+    .sov-note {
+      margin-top: 24px;
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sov-note strong {
+      color: var(--navy);
+    }
+
+    /* ===========================
+       NATIONAL IMPACT
+    =========================== */
+    .impact-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+    }
+
+    .impact-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .impact-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .impact-circle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .impact-node-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .impact-arrow {
+      color: var(--saffron);
+      font-size: 20px;
+      padding: 0 4px;
+    }
+
+    .impact-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .impact-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border-top: 3px solid var(--saffron);
+      text-align: left;
+    }
+
+    .impact-card-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--saffron);
+      margin-bottom: 10px;
+    }
+
+    .impact-card-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .impact-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .impact-card-desc {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    /* ===========================
+       CTA SECTION
+    =========================== */
+    .cta-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, #FF9933, #FFFFFF 50%, #138808);
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .cta-trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .cta-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cta-check {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 40px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo {
+      height: 40px;
+      width: auto;
+      background: #fff;
+      border-radius: 4px;
+      padding: 3px 5px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 900;
+      color: #F1F5F9;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: #94A3B8;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--saffron);
+    }
+
+    .footer-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #1E293B;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .footer-badge img {
+      height: 20px;
+      filter: brightness(0) invert(0.7);
+    }
+
+    .footer-bottom {
+      padding: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .footer-bottom strong {
+      color: #94A3B8;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-bottom-links a {
+      color: #475569;
+      transition: color 0.15s;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--saffron);
+    }
+
+    /* ===========================
+       INFOGRAPHIC & VB BANNER
+    =========================== */
+    .infographic-section {
+      background: #0F172A;
+      padding: 48px 0;
+    }
+
+    .infographic-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .infographic-caption {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      font-style: italic;
+    }
+
+    .vb-banner img {
+      width: fit-content;
+      height: 200px;
+      object-fit: fill;
+      position: center;
+    }
+
+    /* ===========================
+       SVG ICONS (inline)
+    =========================== */
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ===========================
+       ANIMATIONS
+    =========================== */
+    .validating {
+      opacity: 0.5;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1100px) {
+      .masthead-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .workflow-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .division-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .impact-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mospi-pipeline {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .intel-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mascot-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mascot-icon-box {
+        width: 160px;
+        height: 160px;
+        margin: 0 auto;
+      }
+
+      .mascot-features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-principle {
+        grid-template-columns: 1fr;
+      }
+
+      .tp-divider {
+        display: none;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .division-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-flow {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .impact-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mospi-pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .field-banner-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-banner-content {
+        padding: 24px;
+      }
+
+      .demo-diag-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .masthead-subtitle {
+        display: none;
+      }
+
+      .gov-emblem-img {
+        height: 38px;
+      }
+
+      .masthead-name {
+        font-size: 17px;
+      }
+
+      .affiliation-logos {
+        gap: 32px;
+      }
+
+      .affiliation-logo img {
+        height: 42px;
+      }
+
+      .utility-bar-right {
+        display: none;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .masthead {
+        gap: 10px;
+        padding: 8px 16px;
+      }
+
+      .gov-emblem-img {
+        height: 32px;
+      }
+
+      .masthead-vsep {
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 1. Tricolor Strip -->
+  <div class="tricolor-strip" role="presentation"></div>
+
+  <!-- 2. Bilingual Utility Bar -->
+  <div class="utility-bar" role="complementary" aria-label="Government identity and accessibility">
+    <div class="utility-bar-left">
+      <span class="hindi">&#2349;&#2366;&#2352;&#2340; &#2360;&#2352;&#2325;&#2366;&#2352;</span>
+      <span class="sep">|</span>
+      <span>Government of India</span>
+    </div>
+    <div class="utility-bar-right">
+      <a href="#hero">Skip to main content</a>
+      <span class="sep">|</span>
+      <div class="text-resize" role="group" aria-label="Text size">
+        <button type="button" id="font-decrease" aria-label="Decrease text size">A&minus;</button>
+        <button type="button" id="font-reset" aria-label="Reset text size">A</button>
+        <button type="button" id="font-increase" aria-label="Increase text size">A+</button>
+      </div>
+      <span class="sep">|</span>
+      <span>Accessible Digital Sovereignty Gateway</span>
+    </div>
+  </div>
+
+  <!-- 3. Sticky Masthead -->
+  <header class="masthead" role="banner">
+    <div class="masthead-brand">
+      <a href="https://www.mospi.gov.in" target="_blank" rel="noopener" class="gov-identity"
+        aria-label="Government of India — Ministry of Statistics and Programme Implementation">
+        <img src="mospi.png" class="gov-emblem-img"
+          alt="Government of India — Ministry of Statistics and Programme Implementation">
+      </a>
+      <span class="masthead-vsep" role="presentation"></span>
+      <a href="#hero" class="masthead-product" aria-label="SATARK — National Adaptive Survey Intelligence Portal">
+        <span class="masthead-name">SAT<span class="accent">A</span>RK</span>
+        <span class="masthead-subtitle">National Adaptive Survey Intelligence Portal</span>
+      </a>
+    </div>
+    <nav class="masthead-nav" aria-label="Primary navigation">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#trust-design">Trust</a>
+      <a href="#technology">Technology</a>
+    </nav>
+    <div class="masthead-actions">
+      <a href="/app" class="btn-launch">
+        Launch Workspace
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- 4. Hero Section -->
+    <section id="hero">
+      <div class="container-wide">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l1.5 4.5H18l-3.5 2.5L16 14.5 12 11.5 8 14.5l1.5-4.5L6 7.5h4.5z" />
+              </svg>
+              National Statistics Day Innovation
+            </div>
+            <h1 class="hero-headline">Trustworthy Data at the Moment of Collection</h1>
+            <p class="hero-sub">SATARK is an adaptive survey intelligence and validation layer for India's national
+              statistical system. It validates, codes, trust-scores, and explains every response in real time with a
+              complete audit trail.</p>
+            <div class="hero-buttons">
+              <a href="/app" class="btn-primary">Open Platform</a>
+              <a href="#demo" class="btn-outline">Explore Sandbox <svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" style="width:14px;height:14px">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg></a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-value">&lt; 1.2s</div>
+                <div class="hero-stat-label">Validation Latency</div>
+              </div>
+              <div>
+                <div class="hero-stat-value">15,000+</div>
+                <div class="hero-stat-label">Precedents Ingested</div>
+              </div>
+              <div>
+                <div class="hero-stat-value">100%</div>
+                <div class="hero-stat-label">Sovereign Cloud Data</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Flow Panel -->
+          <div class="hero-right">
+            <div class="flow-panel">
+              <div class="flow-panel-badge">Live Flow Monitor</div>
+              <div class="flow-panel-header">
+                <div class="flow-pulse"></div>
+                <span class="flow-panel-title">Acoustic Survey Pipeline</span>
+              </div>
+              <div class="flow-steps">
+                <div class="flow-connector"></div>
+
+                <div class="flow-step active" id="fs-1">
+                  <div class="flow-step-num">01</div>
+                  <div class="flow-step-content">
+                    <div class="flow-step-label">Adaptive Generation</div>
+                    <div class="flow-step-text">"What is your principal household occupation and source of income?"
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flow-step" id="fs-2">
+                  <div class="flow-step-num">02</div>
+                  <div class="flow-step-content">
+                    <div class="flow-step-label">Acoustic Signal Parsing</div>
+                    <div class="flow-step-text">"Agricultural Seed Vendor"</div>
+                    <span class="flow-chip green">&#10003; Signal clean</span>
+                  </div>
+                </div>
+
+                <div class="flow-step" id="fs-3">
+                  <div class="flow-step-num">03</div>
+                  <div class="flow-step-content">
+                    <div class="flow-step-label">Sovereign Validation Rule Engine</div>
+                    <div>
+                      <span class="flow-chip green">&#10003; Logical bound passed</span>
+                      <span class="flow-chip indigo">NCO Code suggested: 5220</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flow-step" id="fs-4">
+                  <div class="flow-step-num">04</div>
+                  <div class="flow-step-content">
+                    <div class="flow-step-label">SHA-256 Block Storage</div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:2px;flex-wrap:wrap;">
+                      <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--navy)">Hash:
+                        fb9de45688a...</span>
+                      <span class="flow-chip green" style="margin-top:0">Trust Score: 98%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flow-footer" id="flow-status">Simulation streaming live NSS precedents</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Context Banner -->
+    <section class="field-banner" aria-label="India's survey field operations">
+      <div class="field-banner-grid">
+        <div class="field-banner-imgs">
+          <img src="image copy.png" alt="Field surveyor using a SATARK tablet during a household survey in rural India"
+            loading="lazy">
+          <img src="image copy 2.png" alt="Digital Census 2027 — Cabinet decision announcement" loading="lazy">
+          <img src="2027.png" alt="Census 2027 enumerator collecting data from a respondent" loading="lazy">
+          <img src="censu.png" alt="Surveyors verifying questionnaire responses with citizens" loading="lazy">
+        </div>
+        <div class="field-banner-content">
+          <span class="micro-label" style="color:rgba(255,153,51,0.9)">India's Survey Landscape</span>
+          <h2 class="section-title white" style="margin-top:8px;">Powering the World's Largest Statistical System</h2>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;margin-top:8px;max-width:460px;">India's
+            National Sample Survey covers every state, district and block. SATARK strengthens this system at its most
+            critical point — the moment a surveyor collects a response from a citizen.</p>
+          <div class="field-stat-row">
+            <div>
+              <div class="field-stat-val">75+</div>
+              <div class="field-stat-lbl">Years of NSS</div>
+            </div>
+            <div>
+              <div class="field-stat-val">700+</div>
+              <div class="field-stat-lbl">Districts</div>
+            </div>
+            <div>
+              <div class="field-stat-val">2027</div>
+              <div class="field-stat-lbl">Digital Census</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional Affiliation Strip -->
+    <section class="affiliation-bar" aria-label="Institutional affiliations">
+      <div class="container">
+        <div class="affiliation-inner">
+          <span class="micro-label muted">An Initiative Aligned with India's National Statistical System</span>
+          <div class="affiliation-logos">
+            <div class="affiliation-logo"><img src="mospi.png"
+                alt="Ministry of Statistics and Programme Implementation, Government of India"><span>Ministry of
+                Statistics &amp; PI</span></div>
+            <div class="affiliation-logo"><img src="data.png"
+                alt="National Statistical Office — Data for Development"><span>NSO India</span></div>
+            <div class="affiliation-logo"><img src="census.png" alt="Census of India 2027"><span>Census of India
+                2027</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why SATARK Exists -->
+    <section class="section section-white" id="why-satark" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label">Statistical Rigour &amp; Trust Integrity</span>
+          <h2 class="section-title" id="why-heading">Why Survey Intelligence Matters</h2>
+          <p class="section-desc center">India's policy decisions depend on quality data. Bridging the weeks-long
+            timeline between collection and analysis.</p>
+        </div>
+        <div class="comparison-grid">
+          <div class="comparison-card legacy">
+            <div>
+              <div class="cc-header legacy">
+                <span class="cc-badge legacy">Traditional Workflow</span>
+                <span class="cc-tag">Legacy</span>
+              </div>
+              <div class="cc-steps">
+                <div class="cc-step">
+                  <div class="cc-step-num legacy">1</div><span class="cc-step-text">Physical questionnaires collected by
+                    field staff in remote sectors</span>
+                </div>
+                <div class="cc-step">
+                  <div class="cc-step-num legacy">2</div><span class="cc-step-text">Weeks-long transport lag to data
+                    entry desks, causing systemic delay</span>
+                </div>
+                <div class="cc-step">
+                  <div class="cc-step-num legacy">3</div><span class="cc-step-text">Logical and validation
+                    contradictions found during post-processing reviews</span>
+                </div>
+                <div class="cc-step">
+                  <div class="cc-step-num legacy">4</div><span class="cc-step-text highlight-bad">Manual review
+                    correction cycles take months before publication</span>
+                </div>
+              </div>
+            </div>
+            <div class="cc-outcome legacy">Risk: Retrospective correction limits data integrity and halts fast
+              policymaking.</div>
+          </div>
+          <div class="comparison-card satark">
+            <div>
+              <div class="cc-header satark">
+                <span class="cc-badge satark">&#10003; SATARK Automated Workflow</span>
+                <span class="cc-tag satark">Sovereign Layer</span>
+              </div>
+              <div class="cc-steps">
+                <div class="cc-step">
+                  <div class="cc-step-num satark">1</div><span class="cc-step-text">Adaptive questioning validates
+                    responses on site in real time</span>
+                </div>
+                <div class="cc-step">
+                  <div class="cc-step-num satark">2</div><span class="cc-step-text">Instant logical cross-checks run on
+                    the mobile database local node</span>
+                </div>
+                <div class="cc-step">
+                  <div class="cc-step-num satark">3</div><span class="cc-step-text">On-spot revalidation alerts help
+                    surveyors verify outliers with the respondent</span>
+                </div>
+                <div class="cc-step">
+                  <div class="cc-step-num satark">4</div><span class="cc-step-text highlight-good">100% verified, clean
+                    structured responses synced immediately</span>
+                </div>
+              </div>
+            </div>
+            <div class="cc-outcome satark">&#10003; Outcome: Fully verified datasets ready for analytical formulation
+              immediately.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Meet SATARK -->
+    <section class="section section-alt" id="meet-satark" aria-labelledby="mascot-heading">
+      <div class="container">
+        <div class="mascot-card">
+          <div class="mascot-grid">
+            <div style="display:flex;justify-content:center;">
+              <div class="mascot-icon-box">
+                <img src="f7268f03-81a7-480c-9299-f5eb2ec356aa.png" alt="SATARK Intelligent Owl Mascot"
+                  style="width:280px;height:280px;object-fit:contain;">
+                <div class="mascot-icon-label">SATARK Mascot</div>
+              </div>
+            </div>
+            <div>
+              <span class="micro-label saffron"
+                style="background:var(--amber-bg);padding:2px 8px;border-radius:4px;border:1px solid var(--amber-border);">Bilingual
+                MoSPI Assistant</span>
+              <h2 class="section-title" id="mascot-heading" style="margin-top:10px;">Meet SATARK — Your Intelligent
+                Survey Assistant</h2>
+              <div class="mascot-greeting">
+                <span class="mascot-greeting-tag">Assistant Greeting</span>
+                "Namaste, I am SATARK. Your intelligent survey assistant helping make surveys simpler, faster, and more
+                reliable through adaptive questioning, real-time validation, and trusted data collection."
+              </div>
+              <div class="mascot-features">
+                <div class="mascot-feature">
+                  <div class="mascot-feature-label"><span class="dot"></span>Multilingual</div>
+                  <div class="mascot-feature-val">EN / HI / TA support</div>
+                </div>
+                <div class="mascot-feature">
+                  <div class="mascot-feature-label"><span class="dot"></span>Voice Enabled</div>
+                  <div class="mascot-feature-val">Instant Acoustic Parsing</div>
+                </div>
+                <div class="mascot-feature">
+                  <div class="mascot-feature-label"><span class="dot"></span>Adaptive Logic</div>
+                  <div class="mascot-feature-val">Dynamic Router Graph</div>
+                </div>
+                <div class="mascot-feature">
+                  <div class="mascot-feature-label"><span class="dot"></span>Real Time</div>
+                  <div class="mascot-feature-val">Microsecond Verification</div>
+                </div>
+                <div class="mascot-feature">
+                  <div class="mascot-feature-label"><span class="dot"></span>Offline Ready</div>
+                  <div class="mascot-feature-val">PWA Local Cache</div>
+                </div>
+                <div class="mascot-feature">
+                  <div class="mascot-feature-label"><span class="dot"></span>Trust Verified</div>
+                  <div class="mascot-feature-val">Bayesian Security</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. How SATARK Works -->
+    <section class="section section-white" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label">End-to-End Sovereign Architecture</span>
+          <h2 class="section-title" id="how-heading">How SATARK Integrates</h2>
+          <p class="section-desc center">How SATARK integrates with the National Statistical Office framework from
+            design to deployment.</p>
+        </div>
+        <div class="workflow-grid">
+          <div class="wf-card">
+            <div class="wf-card-top"><span class="wf-num">01</span><span class="wf-dot"></span></div>
+            <div>
+              <div class="wf-title">Design</div>
+              <div class="wf-desc">SDRD sets schema-driven questionnaire with real-time validation guidelines</div>
+            </div>
+          </div>
+          <div class="wf-card">
+            <div class="wf-card-top"><span class="wf-num">02</span><span class="wf-dot"></span></div>
+            <div>
+              <div class="wf-title">Assign</div>
+              <div class="wf-desc">FOD schedules sectors to accredited enumerators on-the-field</div>
+            </div>
+          </div>
+          <div class="wf-card">
+            <div class="wf-card-top"><span class="wf-num">03</span><span class="wf-dot"></span></div>
+            <div>
+              <div class="wf-title">Collect</div>
+              <div class="wf-desc">Acoustic signal captures respondent responses securely offline</div>
+            </div>
+          </div>
+          <div class="wf-card">
+            <div class="wf-card-top"><span class="wf-num">04</span><span class="wf-dot"></span></div>
+            <div>
+              <div class="wf-title">Validate</div>
+              <div class="wf-desc">Instant logical checking runs automatically on collection</div>
+            </div>
+          </div>
+          <div class="wf-card">
+            <div class="wf-card-top"><span class="wf-num">05</span><span class="wf-dot"></span></div>
+            <div>
+              <div class="wf-title">Trust Score</div>
+              <div class="wf-desc">Bayesian engine calculates confidence of every response</div>
+            </div>
+          </div>
+          <div class="wf-card">
+            <div class="wf-card-top"><span class="wf-num">06</span><span class="wf-dot"></span></div>
+            <div>
+              <div class="wf-title">Monitor</div>
+              <div class="wf-desc">SCD reviews real-time geo-located data progress map</div>
+            </div>
+          </div>
+        </div>
+        <div class="wf-callout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="width:16px;height:16px;flex-shrink:0">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          No survey response is accepted without an explained, audit-trailed validation outcome.
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Live Intelligence Engine -->
+    <section class="section section-alt" id="live-intelligence" aria-labelledby="intel-heading">
+      <div class="container" style="max-width:1100px;">
+        <div class="intel-grid">
+          <div>
+            <span class="micro-label">Microservices Validation Layer</span>
+            <h2 class="section-title" id="intel-heading" style="margin-top:8px;">Live Validation &amp; Autonomous
+              Analytics Engine</h2>
+            <p class="section-desc" style="margin-top:8px;">Every single household response undergoes deep contextual
+              analysis. SATARK runs real-time cross-checks against past national benchmarks (PLFS, HCES, ASUSE) to
+              verify logical alignment.</p>
+            <div class="intel-desc-box">
+              <strong>&#10003; Multi-Layer Verification Processing</strong>
+              Signals must align chronologically, geographically, and within logical bounds constraints before
+              persistence.
+            </div>
+          </div>
+          <div>
+            <div class="console-panel">
+              <div class="console-header">
+                <span class="console-header-title">SATARK Security Diagnostic Console</span>
+                <div class="flow-pulse" style="width:8px;height:8px;"></div>
+              </div>
+              <div>
+                <div class="console-row"><span class="console-row-label">1. Rule Engine</span><span
+                    class="console-row-value green">&#10003; PASSED (0.012s)</span></div>
+                <div class="console-row"><span class="console-row-label">2. Sovereign Knowledge Graph</span><span
+                    class="console-row-value green">&#10003; VERIFIED</span></div>
+                <div class="console-row"><span class="console-row-label">3. Bayesian Outlier Weights</span><span
+                    class="console-row-value white">CONFIDENCE: 92%</span></div>
+                <div class="console-row"><span class="console-row-label">4. Survey Paradata Analytics</span><span
+                    class="console-row-value amber">TRUST INDEX: 94% SECURE</span></div>
+                <div class="console-row"><span class="console-row-label">5. NCO Code Prediction Block</span><span
+                    class="console-row-value white">CODE: 2211 (SYSTEM DESIGNERS)</span></div>
+              </div>
+              <div class="console-footer">
+                <span style="color:#475569;">Sovereign Encryption: AES-256</span>
+                <span class="console-footer-badge">Verified Clean</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. What SATARK Does -->
+    <section class="section section-white" id="capabilities" aria-labelledby="cap-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label">Modern Digital Capabilities</span>
+          <h2 class="section-title" id="cap-heading">Platform Capability Matrices</h2>
+          <p class="section-desc center">Engineered from the ground up for massive, robust decentralized census
+            surveying.</p>
+        </div>
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l1.5 4.5H18l-3.5 2.5L16 14.5 12 11.5 8 14.5l1.5-4.5L6 7.5h4.5z" />
+              </svg></div>
+            <div class="cap-title">Prompt-to-Survey Drafting</div>
+            <div class="cap-desc">Generate massive, schema-perfect complex surveys instantly based on historical
+              precedents (e.g., PLFS + HCES) with custom rule alignment.</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="18" r="3" />
+                <circle cx="6" cy="6" r="3" />
+                <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                <path d="M11 18H8a2 2 0 0 1-2-2V9" />
+              </svg></div>
+            <div class="cap-title">Adaptive Questioning Trees</div>
+            <div class="cap-desc">Dynamic questioning trees branching instantly based on respondent income
+              classifications or geographic boundaries.</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M3 15h18" />
+              </svg></div>
+            <div class="cap-title">Five-Layer Validation Filters</div>
+            <div class="cap-desc">Instant testing against historical parameters, demographic bounds, range limitations,
+              and logical cross-check constraints.</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg></div>
+            <div class="cap-title">NCO &amp; NIC Auto-Coding</div>
+            <div class="cap-desc">Instant automated tagging of industry sector classifications (NIC) and occupation
+              codes (NCO) to eliminate processing months.</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg></div>
+            <div class="cap-title">Bayesian Trust Scoring</div>
+            <div class="cap-desc">Evaluates surveyor entry velocity, GPS position, logical anomalies, and speech
+              acoustic tags to rate response security.</div>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg></div>
+            <div class="cap-title">Multi-Channel Decentralized Collection</div>
+            <div class="cap-desc">Deploys instantly across android smartphones, public citizen web interfaces, or legacy
+              desktop systems.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Interactive Demo Sandbox -->
+    <section class="section section-alt" id="demo" aria-labelledby="demo-heading">
+      <div class="container" style="max-width:1100px;">
+        <div class="section-header center">
+          <span class="micro-label" style="color:var(--navy-hover);">Interactive Demo Sandbox</span>
+          <h2 class="section-title" id="demo-heading">Interactive Collection Scoring Sandbox</h2>
+          <p class="section-desc center">Simulate a physical survey. Click any profile below to witness how the
+            intelligent pipeline scores and adapts questions live.</p>
+        </div>
+        <div class="demo-grid">
+          <div>
+            <span class="micro-label muted" style="display:block;margin-bottom:10px;">Preload Household Occupation
+              Samples</span>
+            <div class="demo-presets" id="demo-presets">
+              <button class="demo-preset-btn active" data-occ="Tea Shop Owner" data-code="5246" data-score="96"
+                data-next="How many employees work in your establishment?" data-title="Street Stall/Tea Vendors">Tea
+                Shop Owner</button>
+              <button class="demo-preset-btn" data-occ="Agriculture Labourer" data-code="9211" data-score="98"
+                data-next="How many days of work did you find last month?" data-title="Crop Farm Labourers">Agriculture
+                Labourer</button>
+              <button class="demo-preset-btn" data-occ="Unemployed Mechanical Graduate" data-code="2144" data-score="91"
+                data-next="Are you currently registered with any national employment exchanges?"
+                data-title="Mechanical Engineers">Unemployed Mechanical Graduate</button>
+              <button class="demo-preset-btn" data-occ="Tailoring Shop Apprentice" data-code="7531" data-score="95"
+                data-next="What is the nature of your apprenticeship contract?"
+                data-title="Tailors, Dressmakers">Tailoring Shop Apprentice</button>
+            </div>
+            <div class="intel-desc-box" style="margin-top:12px;">
+              <strong>Test Sandbox:</strong> Witness how the automated model correctly aligns NCO registry
+              classifications dynamically.
+            </div>
+          </div>
+          <div class="demo-screen">
+            <div>
+              <div class="demo-header">
+                <div class="demo-header-left">
+                  <div class="flow-pulse"></div>
+                  <span class="flow-panel-title">Active CAPI Terminal Emulator</span>
+                </div>
+                <div class="demo-version">Survey Version: PLFS v1.2</div>
+              </div>
+              <div>
+                <div style="margin-bottom:12px;">
+                  <span class="micro-label muted" style="display:block;margin-bottom:4px;">National Question</span>
+                  <p style="font-size:14px;font-weight:900;color:var(--navy);">What is your principal household
+                    occupation and industry?</p>
+                </div>
+                <div style="margin-bottom:12px;">
+                  <span class="micro-label muted" style="display:block;margin-bottom:6px;">Respondent Answer Raw Voice
+                    Feedback</span>
+                  <div class="demo-answer-box">
+                    <span id="demo-answer">"Tea Shop Owner"</span>
+                    <span class="demo-answer-parsed">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width:14px;height:14px">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      </svg>
+                      Parsed cleanly
+                    </span>
+                  </div>
+                </div>
+                <div class="demo-diag-grid" id="demo-diag">
+                  <div class="demo-diag validation">
+                    <div class="demo-diag-label">Rule Validation</div>
+                    <div class="demo-diag-value green">&#10003; Valid Bound</div>
+                  </div>
+                  <div class="demo-diag nco">
+                    <div class="demo-diag-label">Predicted NCO Code</div>
+                    <div class="demo-diag-value navy" id="demo-nco">5246</div>
+                    <div class="demo-diag-sub" id="demo-nco-title">Street Stall/Tea Vendors</div>
+                  </div>
+                  <div class="demo-diag trust">
+                    <div class="demo-diag-label amber">Est. Trust Score</div>
+                    <div class="demo-diag-value dark" id="demo-trust">96% Secure</div>
+                  </div>
+                </div>
+                <div class="demo-next-q" id="demo-next">
+                  <span class="micro-label saffron" style="display:block;">Next Adaptive Question (Autogenerated)</span>
+                  <p id="demo-next-text">"How many employees work in your establishment?"</p>
+                </div>
+              </div>
+            </div>
+            <div class="demo-footer">
+              <span style="font-family:var(--font-mono);">Encryption: AES-256-GCM</span>
+              <span style="font-family:var(--font-mono);color:var(--emerald);font-weight:700;">&#10003; Sovereign Mode
+                Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. MoSPI Workflow Integration -->
+    <section class="section section-white" id="mospi-workflow" aria-labelledby="mospi-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label">Integration Architecture</span>
+          <h2 class="section-title" id="mospi-heading">MoSPI Workflow Integration</h2>
+          <p class="section-desc center">SATARK integrates into India's existing statistical production system. It
+            augments each division's capabilities with AI-powered intelligence.</p>
+        </div>
+        <div class="mospi-pipeline">
+          <div class="mospi-node">
+            <div class="mospi-circle">
+              <div class="mospi-abbr">SDRD</div>
+              <div class="mospi-action">Designs</div>
+            </div>
+            <div class="mospi-label">Survey Design &amp; Research Division</div>
+            <div class="mospi-task">Creates survey instruments, sampling frames and data specifications</div>
+            <div class="mospi-satark-badge">SATARK: Prompt-to-Survey</div>
+          </div>
+          <div class="mospi-node">
+            <div class="mospi-circle">
+              <div class="mospi-abbr">FOD</div>
+              <div class="mospi-action">Deploys</div>
+            </div>
+            <div class="mospi-label">Field Operations Division</div>
+            <div class="mospi-task">Assigns surveys to field officers and manages field operations nationally</div>
+            <div class="mospi-satark-badge">SATARK: Assignment &amp; Routing</div>
+          </div>
+          <div class="mospi-node">
+            <div class="mospi-circle">
+              <div class="mospi-abbr">CLIENT</div>
+              <div class="mospi-action">Collects</div>
+            </div>
+            <div class="mospi-label">Collection Client</div>
+            <div class="mospi-task">Mobile and web application used by field surveyors for direct data entry</div>
+            <div class="mospi-satark-badge">SATARK: Adaptive AI Interface</div>
+          </div>
+          <div class="mospi-node">
+            <div class="mospi-circle">
+              <div class="mospi-abbr">DPD</div>
+              <div class="mospi-action">Validates</div>
+            </div>
+            <div class="mospi-label">Data Processing Division</div>
+            <div class="mospi-task">Reviews, codes and cleans survey data before national publication</div>
+            <div class="mospi-satark-badge">SATARK: Auto-Coding &amp; Review</div>
+          </div>
+          <div class="mospi-node">
+            <div class="mospi-circle">
+              <div class="mospi-abbr">SCD</div>
+              <div class="mospi-action">Monitors</div>
+            </div>
+            <div class="mospi-label">Survey Coordination Division</div>
+            <div class="mospi-task">Oversees national survey progress, quality and inter-division coordination</div>
+            <div class="mospi-satark-badge">SATARK: National Dashboard</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Division Modules -->
+    <section class="section section-alt" id="divisions" aria-labelledby="div-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label">Division Responsibilities</span>
+          <h2 class="section-title" id="div-heading">SATARK Module by Division</h2>
+          <p class="section-desc center">Each MoSPI division has a dedicated SATARK module aligned to its operational
+            responsibilities.</p>
+        </div>
+        <div class="division-grid">
+          <div class="div-card">
+            <div class="div-card-header">
+              <div class="div-card-abbr">S<span class="accent">D</span>RD</div>
+            </div>
+            <div class="div-card-body">
+              <div class="div-card-name">Survey Design &amp; Research Division</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Design survey instruments using AI prompts</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Define validation rules and skip logic</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Set trust score thresholds per survey</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Manage NCO/NIC coding frameworks</div>
+            </div>
+          </div>
+          <div class="div-card">
+            <div class="div-card-header">
+              <div class="div-card-abbr"><span class="accent">F</span>OD</div>
+            </div>
+            <div class="div-card-body">
+              <div class="div-card-name">Field Operations Division</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Assign surveys to field officers by geography
+              </div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Monitor field officer completion rates</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Track offline sync and connectivity status</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Manage surveyor training and access</div>
+            </div>
+          </div>
+          <div class="div-card">
+            <div class="div-card-header">
+              <div class="div-card-abbr">D<span class="accent">P</span>D</div>
+            </div>
+            <div class="div-card-body">
+              <div class="div-card-name">Data Processing Division</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Review responses flagged for human oversight</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Confirm or correct auto-assigned NCO/NIC codes
+              </div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Analyse trust score distributions</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Export cleaned data to national systems</div>
+            </div>
+          </div>
+          <div class="div-card">
+            <div class="div-card-header">
+              <div class="div-card-abbr">S<span class="accent">C</span>D</div>
+            </div>
+            <div class="div-card-body">
+              <div class="div-card-name">Survey Coordination Division</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>National progress monitoring dashboard</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Cross-survey quality assurance</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Anomaly detection and escalation</div>
+              <div class="div-resp"><span class="div-resp-dot"></span>Coordinate inter-division data flows</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Trust Architecture -->
+    <section class="section section-white" id="trust-design" aria-labelledby="trust-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label">Governance Architecture</span>
+          <h2 class="section-title" id="trust-heading">Trust by Design</h2>
+          <p class="section-desc center">SATARK is built on the principle that AI assists and humans govern. Every
+            decision is explainable. Every record is traceable.</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg></div>
+            <div class="trust-card-title">Explainable Decisions</div>
+            <div class="trust-card-desc">Every validation outcome, trust score and NCO code suggestion is accompanied by
+              a plain-language explanation. No black-box decisions.</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg></div>
+            <div class="trust-card-title">Integrity Hashing</div>
+            <div class="trust-card-desc">Every submitted response is cryptographically hashed at the moment of entry.
+              Any subsequent modification is detectable via immutable audit log.</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg></div>
+            <div class="trust-card-title">Complete Audit Trail</div>
+            <div class="trust-card-desc">Every field interaction is timestamped, device-attributed and preserved.
+              Supervisors can replay any survey session for quality assurance.</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+                <line x1="12" y1="2" x2="12" y2="12" />
+              </svg></div>
+            <div class="trust-card-title">Offline Verification</div>
+            <div class="trust-card-desc">Validation and trust scoring run locally on the device without network
+              connectivity. Syncs with cryptographic integrity checks on reconnection.</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></div>
+            <div class="trust-card-title">Human Oversight</div>
+            <div class="trust-card-desc">Responses below the trust threshold are queued for human review. Field
+              supervisors have override authority. AI recommends; humans decide.</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+              </svg></div>
+            <div class="trust-card-title">Ethical AI Framework</div>
+            <div class="trust-card-desc">Models trained on Indian national data, reviewed for demographic bias and
+              tested for consistency across states, languages and survey types.</div>
+          </div>
+        </div>
+        <div class="trust-principle">
+          <div>
+            <div class="tp-label">AI Role</div>
+            <div class="tp-value">Assists &amp; Recommends</div>
+          </div>
+          <div class="tp-divider"></div>
+          <div>
+            <div class="tp-label">Human Role</div>
+            <div class="tp-value">Governs &amp; Decides</div>
+          </div>
+          <div class="tp-divider"></div>
+          <div>
+            <div class="tp-label">Every Decision</div>
+            <div class="tp-value">Traceable &amp; Explainable</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. Technology & Sovereignty -->
+    <section class="section section-alt" id="technology" aria-labelledby="tech-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label">Technology Architecture</span>
+          <h2 class="section-title" id="tech-heading">Technology &amp; Sovereignty</h2>
+          <p class="section-desc center">Engineered for India — using Indian infrastructure, Indian language
+            capabilities, and respecting the principle that citizen data belongs within Indian jurisdiction.</p>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg></div>
+            <div class="cap-title">In-Boundary Deployment</div>
+            <div class="cap-desc">Designed for deployment on government-owned or NIC-managed cloud infrastructure within
+              India. No citizen data leaves Indian territory.</div>
+            <span class="tech-badge">NIC Cloud Compatible</span>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg></div>
+            <div class="cap-title">Privacy by Design</div>
+            <div class="cap-desc">Respondent PII is separated from survey responses at collection. Data minimisation
+              principles applied. Encrypted at rest and in transit.</div>
+            <span class="tech-badge">CERT-In Aligned</span>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path d="M15 2v2" />
+                <path d="M15 20v2" />
+                <path d="M2 15h2" />
+                <path d="M2 9h2" />
+                <path d="M20 15h2" />
+                <path d="M20 9h2" />
+                <path d="M9 2v2" />
+                <path d="M9 20v2" />
+              </svg></div>
+            <div class="cap-title">Open Local AI</div>
+            <div class="cap-desc">Built on open, auditable AI models including quantised LLMs that run on-device without
+              external API calls. Independently auditable.</div>
+            <span class="tech-badge">Open &amp; Auditable</span>
+          </div>
+        </div>
+        <div class="sov-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="width:20px;height:20px;flex-shrink:0;color:var(--navy)">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <div><strong>Data Sovereignty:</strong> Every citizen response remains within Indian jurisdiction — processed,
+            stored and governed by Indian government systems. SATARK does not depend on any foreign AI service.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infographic Showcase 
+    <section class="infographic-section" aria-label="SATARK system architecture overview">
+      <div class="container">
+        <div class="section-header center" style="margin-bottom:24px;">
+          <span class="micro-label" style="color:rgba(255,153,51,0.9)">Platform Architecture</span>
+          <h2 class="section-title white">SATARK System Overview</h2>
+        </div>
+        <div class="infographic-wrap">
+          <img src="ChatGPT Image Jun 11, 2026, 12_50_21 PM.png"
+            alt="SATARK AI Survey Assistant — capability overview: intelligent, adaptive, trusted data collection for Viksit Bharat"
+            loading="lazy">
+        </div>
+        <p class="infographic-caption">SATARK's multi-layered intelligence architecture — from survey design through
+          national statistics</p>
+      </div>
+    </section>
+  -->
+
+    <!-- 15. National Impact -->
+    <section class="section section-navy" id="national-impact" aria-labelledby="impact-heading">
+      <div class="container">
+        <div class="section-header center">
+          <span class="micro-label" style="color:rgba(255,153,51,0.9)">National Vision</span>
+          <h2 class="section-title white" id="impact-heading">From Responses to Better Outcomes</h2>
+          <p class="section-desc center" style="color:rgba(255,255,255,0.65);">Every validated survey response is a
+            building block of India's evidence base. Better collection leads to better statistics, which inform better
+            policy.</p>
+        </div>
+        <div class="impact-flow">
+          <div class="impact-node">
+            <div class="impact-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg></div>
+            <div class="impact-node-label">Citizen</div>
+          </div>
+          <div class="impact-arrow">&#8594;</div>
+          <div class="impact-node">
+            <div class="impact-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg></div>
+            <div class="impact-node-label">Verified Data</div>
+          </div>
+          <div class="impact-arrow">&#8594;</div>
+          <div class="impact-node">
+            <div class="impact-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg></div>
+            <div class="impact-node-label">Statistics</div>
+          </div>
+          <div class="impact-arrow">&#8594;</div>
+          <div class="impact-node">
+            <div class="impact-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg></div>
+            <div class="impact-node-label">Policy</div>
+          </div>
+          <div class="impact-arrow">&#8594;</div>
+          <div class="impact-node">
+            <div class="impact-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg></div>
+            <div class="impact-node-label">Viksit Bharat</div>
+          </div>
+        </div>
+        <div class="impact-cards">
+          <div class="impact-card">
+            <div class="impact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg></div>
+            <div class="impact-card-title">Better Surveys</div>
+            <div class="impact-card-desc">Adaptive, validated surveys reduce respondent burden, improve completion rates
+              and eliminate systematic collection errors.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg></div>
+            <div class="impact-card-title">Better Statistics</div>
+            <div class="impact-card-desc">Trust-scored, consistently coded national data produces statistical outputs
+              more accurate and comparable across states.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg></div>
+            <div class="impact-card-title">Better Decisions</div>
+            <div class="impact-card-desc">Higher-confidence data for welfare allocation, infrastructure planning and
+              economic policy reduces evidence failures in public decisions.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg></div>
+            <div class="impact-card-title">Better Outcomes</div>
+            <div class="impact-card-desc">Accurate employment, income and welfare statistics directly shape scheme
+              targeting and resource distribution for citizens.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viksit Bharat Banner -->
+    <section style="background:#0D1B38;padding:0;" aria-label="Viksit Bharat Vision">
+      <div class="vb-banner"><img src="vb.png" alt="Viksit Bharat @2047 — Ideas for the Vision" loading="lazy"></div>
+    </section>
+
+    <!-- LEADERSHIP VISION 
+
+    <section class="section section-alt" id="leadership-vision">
+
+      <div class="container">
+
+        ```
+        <div class="section-header center">
+
+          <span class="micro-label saffron">
+            Leadership Vision
+          </span>
+
+          <h2 class="section-title">
+            Supporting the Vision of Viksit Bharat 2047
+          </h2>
+
+          <p class="section-desc center">
+            Strong institutions are built on reliable information. SATARK contributes to the vision of a developed India
+            by strengthening the quality, transparency and trustworthiness of official statistics.
+          </p>
+
+        </div>
+
+        <div class="leadership-grid">
+
+          <div class="leadership-card">
+
+            <img src="pm.png" alt="Shri Narendra Modi Prime Minister of India" class="leader-image">
+
+            <div class="leader-content">
+
+              <div class="leader-role">
+                Prime Minister of India
+              </div>
+
+              <h3>
+                Shri Narendra Modi
+              </h3>
+
+              <blockquote>
+                A developed India requires strong institutions, data-driven governance and informed decision making.
+                Reliable statistics help translate national aspirations into measurable progress.
+              </blockquote>
+
+            </div>
+
+          </div>
+
+          <div class="leadership-card">
+
+            <img src="misnter.png" alt="Shri Rao Inderjit Singh" class="leader-image">
+
+            <div class="leader-content">
+
+              <div class="leader-role">
+                Minister of State (Independent Charge)
+                Ministry of Statistics and Programme Implementation
+              </div>
+
+              <h3>
+                Shri Rao Inderjit Singh
+              </h3>
+
+              <blockquote>
+                Official statistics form the foundation of evidence-based policymaking. Improving data quality,
+                transparency and trust strengthens every stage of governance and public service delivery.
+              </blockquote>
+
+            </div>
+
+          </div>
+
+        </div>
+
+    </section>
+  -->
+    <!-- 16. CTA -->
+    <section class="section section-alt" id="cta" aria-labelledby="cta-heading">
+      <div class="container" style="max-width:800px;">
+        <div class="cta-card">
+          <span class="micro-label saffron">Live Demonstration</span>
+          <h2 class="section-title" id="cta-heading" style="margin-top:8px;">See SATARK Score a Survey in Real Time</h2>
+          <p class="section-desc center" style="margin:8px auto 0;">Watch how SATARK validates responses, suggests NCO
+            codes, generates trust scores and identifies inconsistencies — on a live survey identical to those deployed
+            by MoSPI field officers.</p>
+          <div class="cta-buttons">
+            <a href="/app" class="btn-primary">Request Demonstration</a>
+            <a href="/app" class="btn-outline">Open Platform</a>
+          </div>
+          <div class="cta-trust-row">
+            <div class="cta-trust-item"><span class="cta-check">&#10003;</span> MoSPI Aligned</div>
+            <div class="cta-trust-item"><span class="cta-check">&#10003;</span> Government Infrastructure</div>
+            <div class="cta-trust-item"><span class="cta-check">&#10003;</span> Full Audit Trail</div>
+            <div class="cta-trust-item"><span class="cta-check">&#10003;</span> Data Sovereignty</div>
+            <div class="cta-trust-item"><span class="cta-check">&#10003;</span> Human Oversight</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 17. Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-row">
+            <img src="satlogo.png" alt="SATARK" class="footer-logo">
+            <span class="footer-brand-name">SATARK</span>
+          </div>
+          <p class="footer-desc">An AI-powered Survey Intelligence and Validation Platform for India's National
+            Statistical System, built under the STATATHON 2025-26 programme.</p>
+          <p style="font-size:11px;color:#475569;font-style:italic;margin-top:10px;">Smart Adaptive Triangulated AI for
+            Reliable Knowledge</p>
+          <div class="footer-badge" style="margin-top:14px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              style="width:16px;height:16px;color:var(--saffron)">
+              <circle cx="12" cy="8" r="7" />
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+            </svg>
+            <div>
+              <div style="font-weight:800;color:var(--saffron);font-size:13px;">STATATHON 2025-26</div><span
+                style="font-size:11px;">AI-Powered Statistical Survey Intelligence Platform</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <nav class="footer-links" aria-label="Platform navigation">
+            <a href="#how-it-works">How It Works</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="#live-intelligence">Intelligence Engine</a>
+            <a href="#demo">Collection Client</a>
+            <a href="#trust-design">Trust Architecture</a>
+            <a href="#technology">Technology</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer-col-title">Divisions</div>
+          <nav class="footer-links" aria-label="Division navigation">
+            <a href="#divisions">SDRD Module</a>
+            <a href="#divisions">FOD Module</a>
+            <a href="#divisions">DPD Module</a>
+            <a href="#divisions">SCD Module</a>
+            <a href="#mospi-workflow">MoSPI Integration</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer-col-title">Official</div>
+          <div class="footer-badge"><img src="mospi.png" alt="MoSPI">MoSPI</div>
+          <div class="footer-badge"><img src="data.png" alt="NSO India">NSO India</div>
+          <div class="footer-badge"><img src="census.png" alt="Census 2027">Census 2027</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>Built for the Future of India's Statistical System — <strong>MoSPI</strong> &middot; <strong>NSO</strong>
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Accessibility</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="tricolor-strip" role="presentation"></div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // === Hero Flow Auto-Advance ===
+    (function () {
+      let step = 0;
+      const steps = [
+        document.getElementById('fs-1'),
+        document.getElementById('fs-2'),
+        document.getElementById('fs-3'),
+        document.getElementById('fs-4')
+      ];
+      const statusEl = document.getElementById('flow-status');
+      const classes = ['active', 'active', 'active-amber', 'active-green'];
+
+      function updateSteps() {
+        steps.forEach((s, i) => {
+          s.className = 'flow-step';
+          if (i <= step) s.classList.add(classes[i]);
+        });
+      }
+      updateSteps();
+
+      setInterval(() => {
+        if (statusEl) statusEl.textContent = 'Calculating Paradata Bayes Weights...';
+        setTimeout(() => {
+          step = (step + 1) % 4;
+          updateSteps();
+          if (statusEl) statusEl.textContent = 'Simulation streaming live NSS precedents';
+        }, 800);
+      }, 4500);
+    })();
+
+    // === Interactive Demo Sandbox ===
+    (function () {
+      const btns = document.querySelectorAll('.demo-preset-btn');
+      const answerEl = document.getElementById('demo-answer');
+      const ncoEl = document.getElementById('demo-nco');
+      const ncoTitleEl = document.getElementById('demo-nco-title');
+      const trustEl = document.getElementById('demo-trust');
+      const nextTextEl = document.getElementById('demo-next-text');
+      const diagEl = document.getElementById('demo-diag');
+      const nextEl = document.getElementById('demo-next');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          // Validating state
+          diagEl.classList.add('validating');
+          nextEl.style.display = 'none';
+
+          setTimeout(() => {
+            answerEl.textContent = '"' + btn.dataset.occ + '"';
+            ncoEl.textContent = btn.dataset.code;
+            ncoTitleEl.textContent = btn.dataset.title;
+            trustEl.textContent = btn.dataset.score + '% Secure';
+            nextTextEl.textContent = '"' + btn.dataset.next + '"';
+            diagEl.classList.remove('validating');
+            nextEl.style.display = 'block';
+            nextEl.classList.add('fade-in');
+            setTimeout(() => nextEl.classList.remove('fade-in'), 300);
+          }, 600);
+        });
+      });
+    })();
+
+    // === Smooth scroll for anchor links ===
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // === Intersection Observer for section reveal ===
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.cap-card, .trust-card, .div-card, .impact-card, .wf-card, .tech-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(12px)';
+        el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        observer.observe(el);
+      });
+    }
+
+    // === Accessibility: A− / A / A+ text resize (GoI standard) ===
+    (function () {
+      const LEVELS = [0.9, 1.0, 1.1, 1.2];
+      const KEY = 'satark-font-level';
+      const buttons = {
+        '-1': document.getElementById('font-decrease'),
+        '0': document.getElementById('font-reset'),
+        '1': document.getElementById('font-increase'),
+      };
+      let idx = parseInt(localStorage.getItem(KEY) || '1', 10);
+      if (isNaN(idx) || idx < 0 || idx >= LEVELS.length) idx = 1;
+
+      function apply() {
+        // px-based layout: scale the whole document via zoom (Chromium/Firefox).
+        document.body.style.zoom = LEVELS[idx];
+        Object.values(buttons).forEach((b) => b && b.classList.remove('active'));
+        const active = idx === 1 ? buttons['0'] : (idx < 1 ? buttons['-1'] : buttons['1']);
+        if (active) active.classList.add('active');
+        localStorage.setItem(KEY, String(idx));
+      }
+      buttons['-1'] && buttons['-1'].addEventListener('click', () => { idx = Math.max(0, idx - 1); apply(); });
+      buttons['1'] && buttons['1'].addEventListener('click', () => { idx = Math.min(LEVELS.length - 1, idx + 1); apply(); });
+      buttons['0'] && buttons['0'].addEventListener('click', () => { idx = 1; apply(); });
+      apply();
+    })();
+  </script>
+
+</body>
+
+</html>
